@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UKK Pelanggaran Siswa | Dashboard Guru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-700 flex">
+    <!-- Sidebar -->
+    <aside class="flex h-screen w-16 flex-col justify-between border-e bg-white dark:bg-gray-900 dark:border-gray-800 shrink-0">
+        <div>
+            <div class="inline-flex size-16 items-center justify-center">
+                <span class="grid size-10 place-content-center rounded-lg bg-lime-100 text-xs font-bold text-lime-600 dark:bg-gray-800 dark:text-gray-200">
+                    ADM
+                </span>
+            </div>
+
+            <div class="border-t border-gray-100 dark:border-gray-800">
+                <div class="px-2">
+                    <ul class="space-y-1 pt-4">
+                        <li>
+                            <a href="../dashboard.html" title="Dashboard"
+                                class="group relative flex justify-center rounded px-2 py-1.5 text-gray-500 hover:bg-gray-50 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                                <span class="invisible absolute start-full top-1/2 ms-4 -translate-y-1/2 rounded bg-gray-900 px-2 py-1.5 text-xs font-medium text-white group-hover:visible z-50">
+                                    Dashboard
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./DataGuru.html" title="Data Guru"
+                                class="group relative flex justify-center rounded px-2 py-1.5 text-gray-500 hover:bg-gray-50 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                                <span class="invisible absolute start-full top-1/2 ms-4 -translate-y-1/2 rounded bg-gray-900 px-2 py-1.5 text-xs font-medium text-white group-hover:visible z-50">
+                                    Data Guru
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./DataSiswa.html" title="Data Siswa"
+                                class="group relative flex justify-center rounded bg-lime-50 px-2 py-1.5 text-lime-700 dark:bg-lime-900 dark:text-lime-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                                <span class="invisible absolute start-full top-1/2 ms-4 -translate-y-1/2 rounded bg-gray-900 px-2 py-1.5 text-xs font-medium text-white group-hover:visible z-50">
+                                    Data Siswa
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="./DataPelanggaran.html" title="Data Pelanggaran"
+                                class="group relative flex justify-center rounded px-2 py-1.5 text-gray-500 hover:bg-gray-50 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-5 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                                <span class="invisible absolute start-full top-1/2 ms-4 -translate-y-1/2 rounded bg-gray-900 px-2 py-1.5 text-xs font-medium text-white group-hover:visible z-50">
+                                    Data Pelanggaran
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="sticky inset-x-0 bottom-0 border-t border-gray-100 bg-white p-2 dark:border-gray-800 dark:bg-gray-900">
+            <button id="btnLogout" onclick="handleLogout()" title="Logout"
+                class="group relative flex justify-center rounded px-2 py-1.5 text-gray-500 hover:bg-gray-50 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200 w-full disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-5 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span class="invisible absolute start-full top-1/2 ms-4 -translate-y-1/2 rounded bg-gray-900 px-2 py-1.5 text-xs font-medium text-white group-hover:visible z-50">
+                    Logout
+                </span>
+            </button>
+        </div>
+    </aside>
+    <!-- Dashboard Content -->
+    <section class="flex w-full flex-col">
+        <!-- Dashboard Header -->
+        <div
+            class="flex h-16 max-w-screen-2xl items-center gap-8 px-4 sm:px-6 lg:px-8 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <div class="flex flex-1 items-center justify-start gap-4 md:gap-8 text-white font-semibold">
+                Dashboard | Data Siswa
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="p-6">
+            <!-- Card utama -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-5">
+
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+                    <h2 class="text-lg font-semibold text-gray-800 dark:text-white">
+                        Data Siswa
+                    </h2>
+
+                    <button onclick="openModal('add')"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-600 text-white text-sm hover:bg-lime-700 transition">
+                        + Tambah Siswa
+                    </button>
+                </div>
+
+                <!-- Filter / Search -->
+                <div class="mb-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                    <input type="text" placeholder="Cari nama / NIS..."
+                        class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-white text-sm">
+
+                    <select
+                        class="w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-white text-sm">
+                        <option>Semua Kelas</option>
+                        <option>X RPL 1</option>
+                        <option>X RPL 2</option>
+                        <option>XI RPL 1</option>
+                    </select>
+
+                    <button class="px-4 py-2 rounded-lg border text-sm dark:border-gray-700 dark:text-gray-200">
+                        Filter
+                    </button>
+
+                </div>
+
+                <!-- Tabel -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm text-left">
+
+                        <thead class="text-xs uppercase text-gray-700 bg-gray-100 dark:bg-gray-700 dark:text-gray-200">
+                            <tr>
+                                <th class="px-4 py-3">No</th>
+                                <th class="px-4 py-3">NIS</th>
+                                <th class="px-4 py-3">Nama Siswa</th>
+                                <th class="px-4 py-3">Jenis Kelamin</th>
+                                <th class="px-4 py-3">Kelas</th>
+                                <th class="px-4 py-3">Alamat</th>
+                                <th class="px-4 py-3 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="table-siswa" class="text-gray-700 dark:text-gray-300">
+                            <tr>
+                                <td colspan="7" class="px-4 py-8 text-center text-gray-500">Memuat data siswa...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Modal Add / Edit Siswa -->
+    <div id="modalSiswa"
+        class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black bg-opacity-50 overflow-y-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-lg p-6 m-4 mt-20">
+            <h3 id="modalTitle" class="text-lg font-bold text-gray-800 dark:text-white mb-4">Tambah Siswa Baru</h3>
+
+            <form id="formSiswa" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="siswa_id" name="id">
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama
+                            Lengkap</label>
+                        <input type="text" id="nama" name="nama" required
+                            class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">NIS</label>
+                            <input type="number" id="nis" name="nis" required
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jenis
+                                Kelamin</label>
+                            <select id="jenis_kelamin" name="jenis_kelamin" required
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kelas</label>
+                            <input type="text" id="kelas" name="kelas" required placeholder="Contoh: XII RPL 1"
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jurusan</label>
+                            <input type="text" id="jurusan" name="jurusan" required
+                                placeholder="Contoh: Rekayasa Perangkat Lunak"
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Username</label>
+                            <input type="text" id="username" name="username" required
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                            <input type="password" id="password" name="password" placeholder="(Kosongkan jika edit)"
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">No
+                                Telp</label>
+                            <input type="text" id="no_telp" name="no_telp" required
+                                class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Alamat</label>
+                        <textarea id="alamat" name="alamat" required rows="2"
+                            class="w-full px-3 py-2 border rounded-lg focus:ring-lime-500 focus:border-lime-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal()"
+                        class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+                        Batal
+                    </button>
+                    <button type="submit" id="btnSubmit"
+                        class="px-4 py-2 bg-lime-600 text-white rounded-lg hover:bg-lime-700 transition">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'add';
+        let dataSiswaGlobal = [];
+
+        // Tampilkan Modal
+        function openModal(mode, id = null) {
+            currentMode = mode;
+            const modal = document.getElementById('modalSiswa');
+            const title = document.getElementById('modalTitle');
+            const form = document.getElementById('formSiswa');
+            const passInput = document.getElementById('password');
+
+            form.reset();
+
+            if (mode === 'add') {
+                title.textContent = 'Tambah Siswa Baru';
+                document.getElementById('siswa_id').value = '';
+                passInput.required = true;
+            } else {
+                title.textContent = 'Edit Data Siswa';
+                passInput.required = false;
+
+                // Cari data siswa
+                const siswa = dataSiswaGlobal.find(s => s.id == id);
+                if (siswa) {
+                    document.getElementById('siswa_id').value = siswa.id;
+                    document.getElementById('nama').value = siswa.nama;
+                    document.getElementById('nis').value = siswa.nis;
+                    document.getElementById('jenis_kelamin').value = siswa.jenis_kelamin;
+                    document.getElementById('kelas').value = siswa.kelas;
+                    document.getElementById('jurusan').value = siswa.jurusan;
+                    document.getElementById('username').value = siswa.username;
+                    document.getElementById('email').value = siswa.email;
+                    document.getElementById('no_telp').value = siswa.no_telp;
+                    document.getElementById('alamat').value = siswa.alamat;
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modalSiswa').classList.add('hidden');
+        }
+
+        // Load Data
+        async function loadDataSiswa() {
+            try {
+                const res = await fetch('/backend/admin/siswa/index.php');
+                const response = await res.json();
+
+                const tbody = document.getElementById('table-siswa');
+                tbody.innerHTML = '';
+
+                if (response.status && response.data) {
+                    dataSiswaGlobal = response.data;
+
+                    if (dataSiswaGlobal.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-gray-500">Belum ada data siswa.</td></tr>';
+                        return;
+                    }
+
+                    dataSiswaGlobal.forEach((siswa, index) => {
+                        const tr = document.createElement('tr');
+                        tr.className = 'border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700';
+                        tr.innerHTML = `
+                        <td class="px-4 py-3">${index + 1}</td>
+                        <td class="px-4 py-3 font-medium text-gray-900 dark:text-white">${siswa.nis}</td>
+                        <td class="px-4 py-3">${siswa.nama}</td>
+                        <td class="px-4 py-3">${siswa.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}</td>
+                        <td class="px-4 py-3">${siswa.kelas}</td>
+                        <td class="px-4 py-3 truncate max-w-[150px]">${siswa.alamat}</td>
+                        <td class="px-4 py-3 text-center">
+                            <div class="flex justify-center gap-3">
+                                <button onclick="openModal('edit', ${siswa.id})" class="text-blue-600 hover:text-blue-800 hover:underline">Edit</button>
+                                <button onclick="hapusSiswa(${siswa.id}, '${siswa.nama}')" class="text-red-600 hover:text-red-800 hover:underline">Hapus</button>
+                            </div>
+                        </td>
+                    `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-4 text-center text-red-500">Gagal memuat data</td></tr>';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Submit Add/Edit
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('formSiswa');
+            const formData = new FormData(form);
+            const btn = document.getElementById('btnSubmit');
+
+            btn.disabled = true;
+            btn.textContent = 'Menyimpan...';
+
+            const endpoint = currentMode === 'add' ? '/backend/admin/siswa/store.php' : '/backend/admin/siswa/update.php';
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+
+                if (result.status) {
+                    closeModal();
+                    loadDataSiswa();
+                } else {
+                    alert(result.message || 'Gagal menyimpan data');
+                }
+            } catch (err) {
+                alert('Terjadi kesalahan koneksi');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Simpan';
+            }
+        }
+
+        // Delete
+        async function hapusSiswa(id, nama) {
+            if (!confirm(`Apakah Anda yakin ingin menghapus siswa ${nama}?`)) return;
+
+            try {
+                const formData = new FormData();
+                formData.append('id', id);
+
+                const res = await fetch('/backend/admin/siswa/destroy.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+
+                if (result.status) {
+                    loadDataSiswa();
+                } else {
+                    alert(result.message || 'Gagal menghapus data');
+                }
+            } catch (err) {
+                alert('Terjadi kesalahan saat menghapus data');
+            }
+        }
+
+        // Logout
+        async function handleLogout() {
+            try {
+                const res = await fetch('/backend/auth/logout.php', { method: 'POST' });
+                const data = await res.json();
+                if (data.status) window.location.href = '/';
+            } catch (err) { }
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', loadDataSiswa);
+    </script>
+</body>
+
+</html>
