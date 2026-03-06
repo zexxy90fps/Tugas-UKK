@@ -249,6 +249,59 @@
     </main>
 
     <script>
+        // ─── Utility: Format Tanggal ─────────────────────────────────────────
+        function formatTanggal(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        // ─── Fetch Riwayat Pelanggaran ───────────────────────────────────────
+        async function loadRiwayatPelanggaran() {
+            try {
+                const res = await fetch('/backend/siswa/riwayat.php', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                const response = await res.json();
+                const tbody = document.getElementById('tabel-pelanggaran');
+
+                if (response.status && response.data && response.data.length > 0) {
+                    tbody.innerHTML = ''; // Kosongkan empty state
+                    let html = '';
+
+                    response.data.forEach((p, index) => {
+                        html += `
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="px-6 py-4 text-sm text-slate-500 whitespace-nowrap">
+                                    ${index + 1}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-700">
+                                    <div class="font-medium">${p.nama_pelanggaran}</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Kode: ${p.kode_pelanggaran}</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-700">
+                                        +${p.poin} Poin
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-500 whitespace-nowrap">
+                                    ${formatTanggal(p.created_at)}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-600 max-w-xs truncate">
+                                    ${p.keterangan || '-'}
+                                </td>
+                            </tr>
+                        `;
+                    });
+
+                    tbody.innerHTML = html;
+                }
+            } catch (err) {
+                console.error('Gagal mengambil riwayat pelanggaran', err);
+            }
+        }
+
         // ─── Fetch Profil Siswa ──────────────────────────────────────────────
         async function loadProfileSiswa() {
             try {
@@ -282,12 +335,20 @@
 
                     // Status Logika (Contoh)
                     const statusEl = document.getElementById('stat-status');
-                    if (data.total_poin > 50) {
+                    const poin = data.total_poin;
+
+                    if (poin >= 75 && poin <= 100) {
                         statusEl.textContent = 'Buruk';
                         statusEl.className = 'text-sm font-bold text-red-600';
-                    } else if (data.total_poin > 25) {
+
+                    } else if (poin >= 50) {
                         statusEl.textContent = 'Peringatan';
                         statusEl.className = 'text-sm font-bold text-orange-600';
+
+                    } else if (poin >= 25) {
+                        statusEl.textContent = 'Cukup';
+                        statusEl.className = 'text-sm font-bold text-yellow-600';
+
                     } else {
                         statusEl.textContent = 'Baik';
                         statusEl.className = 'text-sm font-bold text-green-600';
@@ -334,6 +395,7 @@
         // Init page
         document.addEventListener("DOMContentLoaded", () => {
             loadProfileSiswa();
+            loadRiwayatPelanggaran();
         });
     </script>
 </body>

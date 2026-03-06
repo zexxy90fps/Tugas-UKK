@@ -19,7 +19,7 @@ try {
 
     // 4. 5 Pelanggaran Terakhir
     $stmtLatest = $pdo->prepare("
-        SELECT p.id, p.keterangan, p.poin, p.created_at, s.nama as nama_siswa, jp.nama_pelanggaran
+        SELECT p.id, p.keterangan, p.poin, p.created_at, s.nama as nama_siswa, s.nis, s.kelas, jp.nama_pelanggaran
         FROM pelanggaran p
         JOIN siswa s ON p.id_siswa = s.id
         JOIN jenis_pelanggaran jp ON p.id_jenis_pelanggaran = jp.id
