@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UKK Pelanggaran Siswa | Data Guru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F4F7FE] flex h-screen overflow-hidden text-gray-700">
+
+    <!-- Sidebar -->
+    <aside
+        class="w-64 bg-white flex flex-col justify-between shrink-0 shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-10 transition-all duration-300">
+        <div class="flex-1 overflow-y-auto">
+            <!-- Logo -->
+            <div class="h-20 flex items-center px-8 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-[#2B3674] flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                            </path>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-[#2B3674] text-xl tracking-tight">AdminPanel</span>
+                </div>
+            </div>
+
+            <div class="px-4 py-6">
+                <p class="px-4 text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Main Navigation</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="../dashboard.html"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-[#2B3674] font-medium transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            Dashboards
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F4F7FE] text-[#4318FF] font-semibold transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                            Data Guru
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./DataSiswa.html"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-[#2B3674] font-medium transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Data Siswa
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./InputPelanggaran.html"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-[#2B3674] font-medium transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Input Pelanggaran
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./DataJenisPelanggaran.html"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-[#2B3674] font-medium transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                            </svg>
+                            Jenis Pelanggaran
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./CetakSurat.html"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-[#2B3674] font-medium transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                            </svg>
+                            Cetak Surat
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="px-6 py-6 border-t border-gray-100">
+            <button id="btnLogout" onclick="handleLogout()"
+                class="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 font-medium transition-all disabled:opacity-50">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Nav -->
+        <header
+            class="h-20 bg-[#F4F7FE] backdrop-blur-md flex items-center justify-between px-8 shrink-0 z-10 sticky top-0">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+                <a href="#" class="hover:text-[#4318FF] transition-colors font-medium">Pages</a>
+                <span>/</span>
+                <span class="text-[#2B3674] font-semibold">Data Guru</span>
+            </div>
+
+            <div class="flex items-center gap-4 bg-white rounded-full p-2 pr-2 shadow-sm">
+                <!-- Search Bar -->
+                <div class="relative hidden sm:block">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-4 w-4 text-[#2B3674]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <input type="text"
+                        class="block w-48 pl-10 pr-4 py-2 bg-[#F4F7FE] border-0 rounded-full text-sm text-[#2B3674] placeholder-[#2B3674] focus:ring-2 focus:ring-[#4318FF] focus:outline-none transition-all font-medium"
+                        placeholder="Search...">
+                </div>
+
+                <!-- Notifications -->
+                <button class="relative p-2 text-gray-400 hover:text-[#4318FF] transition-all">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                </button>
+
+                <!-- Profile -->
+                <div
+                    class="h-9 w-9 rounded-full bg-gradient-to-r from-[#868CFF] to-[#4318FF] flex items-center justify-center text-white font-bold cursor-pointer shadow-sm ml-1 text-sm">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-8">
+            <div class="max-w-7xl mx-auto space-y-6">
+
+                <!-- Page Title -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-[#2B3674] text-[34px] font-bold tracking-tight">Manajemen Guru</h1>
+                        <p class="text-gray-400 text-sm mt-1 font-medium">Kelola data tenaga pendidik, admin, dan guru
+                            BK</p>
+                    </div>
+                    <button onclick="openModal('add')"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#4318FF] text-white text-sm font-bold hover:bg-[#3311cc] transition-all shadow-[0_4px_12px_rgba(67,24,255,0.2)]">
+                        + Tambah Guru Baru
+                    </button>
+                </div>
+
+                <!-- Card utama -->
+                <div class="bg-white rounded-[20px] shadow-[0px_18px_40px_rgba(112,144,176,0.12)] p-6">
+
+                    <!-- Filter / Search -->
+                    <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <input type="text" placeholder="Cari nama / kode guru..."
+                            class="w-full rounded-xl border-gray-100 bg-[#F4F7FE] text-[#2B3674] text-sm px-4 py-3 focus:ring-2 focus:ring-[#4318FF] focus:border-transparent outline-none font-medium placeholder:font-normal">
+
+                        <select
+                            class="w-full rounded-xl border-gray-100 bg-[#F4F7FE] text-[#2B3674] text-sm px-4 py-3 focus:ring-2 focus:ring-[#4318FF] focus:border-transparent outline-none font-medium">
+                            <option>Semua Jenis Kelamin</option>
+                            <option>Laki-laki</option>
+                            <option>Perempuan</option>
+                        </select>
+
+                        <button
+                            class="px-4 py-3 rounded-xl border border-gray-100 text-[#2B3674] hover:bg-gray-50 text-sm font-bold transition-all">
+                            Terapkan Filter
+                        </button>
+                    </div>
+
+                    <!-- Tabel -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="text-[#A3AED0] font-medium text-sm tracking-wide">
+                                <tr class="border-b border-gray-100">
+                                    <th class="px-4 py-3 pb-4">NO</th>
+                                    <th class="px-4 py-3 pb-4">KODE GURU</th>
+                                    <th class="px-4 py-3 pb-4">NAMA GURU</th>
+                                    <th class="px-4 py-3 pb-4">USERNAME</th>
+                                    <th class="px-4 py-3 pb-4">L/P</th>
+                                    <th class="px-4 py-3 pb-4 text-center">AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-guru" class="text-[#2B3674] font-bold">
+                                <tr>
+                                    <td colspan="6" class="px-4 py-12 text-center text-[#A3AED0] font-medium">Memuat
+                                        data guru...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Add / Edit Guru -->
+    <div id="modalGuru"
+        class="fixed inset-0 z-50 flex items-center justify-center hidden bg-[#0b1437cc] backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-[20px] shadow-2xl w-full max-w-lg p-8 m-4 relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-gray-700 transition">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <h3 id="modalTitle" class="text-[#2B3674] text-2xl font-bold mb-6">Tambah Guru Baru</h3>
+
+            <form id="formGuru" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="guru_id" name="id">
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-bold text-[#2B3674] mb-2">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" required
+                            class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-[#2B3674] mb-2">Kode Guru</label>
+                        <input type="text" id="kode_guru" name="kode_guru" required
+                            class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-bold text-[#2B3674] mb-2">Username</label>
+                            <input type="text" id="username" name="username" required
+                                class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-[#2B3674] mb-2">Password</label>
+                            <input type="password" id="password" name="password" placeholder="(Kosongkan jika edit)"
+                                class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium placeholder:text-sm placeholder:font-normal placeholder:text-gray-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-bold text-[#2B3674] mb-2">Jenis Kelamin</label>
+                            <select id="jenis_kelamin" name="jenis_kelamin" required
+                                class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium">
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-[#2B3674] mb-2">Role</label>
+                            <select id="role" name="role" required
+                                class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium">
+                                <option value="guru">Guru</option>
+                                <option value="admin">Admin</option>
+                                <option value="bk">Guru BK</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-[#2B3674] mb-2">Email</label>
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium">
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end gap-3">
+                    <button type="button" onclick="closeModal()"
+                        class="px-6 py-3 bg-[#F4F7FE] text-[#2B3674] font-bold rounded-xl hover:bg-gray-200 transition">
+                        Batal
+                    </button>
+                    <button type="submit" id="btnSubmit"
+                        class="px-6 py-3 bg-[#4318FF] text-white font-bold rounded-xl hover:bg-[#3311cc] transition">
+                        Simpan Data
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="modalDelete"
+        class="fixed inset-0 z-[60] flex items-center justify-center hidden bg-[#0b1437cc] backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-[20px] shadow-2xl w-full max-w-sm p-8 transform transition-all scale-95 opacity-0"
+            id="modalDeleteContent">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-[#FEF4F4] rounded-full flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-[#EE5D50]" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-[#2B3674] mb-2">Hapus Data?</h3>
+                <p class="text-sm text-gray-500 mb-6" id="deleteConfirmText">
+                    Apakah Anda yakin ingin menghapus guru ini? Aksi ini tidak dapat dibatalkan.
+                </p>
+                <div class="flex gap-3 w-full">
+                    <button type="button" onclick="closeDeleteModal()"
+                        class="flex-1 px-4 py-3 bg-[#F4F7FE] hover:bg-gray-200 text-[#2B3674] rounded-xl font-bold transition-colors">
+                        Batal
+                    </button>
+                    <button type="button" id="btnConfirmDelete"
+                        class="flex-1 px-4 py-3 bg-[#EE5D50] hover:bg-red-600 text-white rounded-xl font-bold transition-colors shadow-[0_4px_12px_rgba(238,93,80,0.2)]">
+                        Ya, Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'add';
+        let dataGuruGlobal = [];
+        let deleteIdTarget = null;
+
+        // Tampilkan Modal
+        function openModal(mode, id = null) {
+            currentMode = mode;
+            const modal = document.getElementById('modalGuru');
+            const title = document.getElementById('modalTitle');
+            const form = document.getElementById('formGuru');
+            const passInput = document.getElementById('password');
+
+            form.reset();
+
+            if (mode === 'add') {
+                title.textContent = 'Tambah Guru Baru';
+                document.getElementById('guru_id').value = '';
+                passInput.required = true;
+            } else {
+                title.textContent = 'Edit Data Guru';
+                passInput.required = false;
+
+                // Cari data guru
+                const guru = dataGuruGlobal.find(g => g.id == id);
+                if (guru) {
+                    document.getElementById('guru_id').value = guru.id;
+                    document.getElementById('nama').value = guru.nama;
+                    document.getElementById('kode_guru').value = guru.kode_guru;
+                    document.getElementById('username').value = guru.username;
+                    document.getElementById('jenis_kelamin').value = guru.jenis_kelamin;
+                    document.getElementById('role').value = guru.role;
+                    document.getElementById('email').value = guru.email;
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modalGuru').classList.add('hidden');
+        }
+
+        // Load Data
+        async function loadDataGuru() {
+            try {
+                const res = await fetch('/backend/admin/guru/index.php');
+                const response = await res.json();
+
+                const tbody = document.getElementById('table-guru');
+                tbody.innerHTML = '';
+
+                if (response.status && response.data) {
+                    dataGuruGlobal = response.data;
+
+                    if (dataGuruGlobal.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-[#A3AED0] font-medium">Belum ada data guru.</td></tr>';
+                        return;
+                    }
+
+                    dataGuruGlobal.forEach((guru, index) => {
+                        const tr = document.createElement('tr');
+                        tr.className = 'hover:bg-[#F4F7FE] transition-colors border-b border-gray-50';
+                        tr.innerHTML = `
+                        <td class="px-4 py-4">${index + 1}</td>
+                        <td class="px-4 py-4">${guru.kode_guru}</td>
+                        <td class="px-4 py-4">${guru.nama} <span class="text-[10px] uppercase font-bold bg-[#E9EDF7] text-[#2B3674] px-2 py-0.5 rounded-md ml-2 tracking-wide">${guru.role}</span></td>
+                        <td class="px-4 py-4 text-[#A3AED0]">${guru.username}</td>
+                        <td class="px-4 py-4 text-[#A3AED0]">${guru.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}</td>
+                        <td class="px-4 py-4 text-center">
+                            <div class="flex items-center justify-center gap-2">
+                                <button onclick="openModal('edit', ${guru.id})" title="Edit" 
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-orange-500 bg-orange-50 hover:bg-orange-100 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                    </svg>
+                                </button>
+                                <button onclick="hapusGuru(${guru.id}, '${guru.nama}')" title="Hapus" 
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-[#EE5D50] bg-[#FEF4F4] hover:bg-red-100 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-[#EE5D50] font-bold">Gagal memuat data</td></tr>';
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('table-guru').innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-[#EE5D50] font-bold">Terjadi kesalahan pada server.</td></tr>';
+            }
+        }
+
+        // Submit Add/Edit
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('formGuru');
+            const formData = new FormData(form);
+            const btn = document.getElementById('btnSubmit');
+
+            btn.disabled = true;
+            btn.textContent = 'Menyimpan...';
+
+            const endpoint = currentMode === 'add' ? '/backend/admin/guru/store.php' : '/backend/admin/guru/update.php';
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+
+                if (result.status) {
+                    closeModal();
+                    loadDataGuru();
+                } else {
+                    alert(result.message || 'Gagal menyimpan data');
+                }
+            } catch (err) {
+                alert('Terjadi kesalahan koneksi');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Simpan Data';
+            }
+        }
+
+        // Modal Delete Handlers
+        function openDeleteModal(nama) {
+            const modal = document.getElementById('modalDelete');
+            const content = document.getElementById('modalDeleteContent');
+            const confirmText = document.getElementById('deleteConfirmText');
+
+            confirmText.innerHTML = `Apakah Anda yakin ingin menghapus guru <span class="font-bold text-[#2B3674]">${nama}</span>?`;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeDeleteModal() {
+            const modal = document.getElementById('modalDelete');
+            const content = document.getElementById('modalDeleteContent');
+
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                deleteIdTarget = null;
+            }, 200);
+        }
+
+        // Delete
+        function hapusGuru(id, nama) {
+            deleteIdTarget = id;
+            openDeleteModal(nama);
+        }
+
+        document.getElementById('btnConfirmDelete').addEventListener('click', async function () {
+            if (!deleteIdTarget) return;
+
+            const btn = this;
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Menghapus...';
+
+            try {
+                const formData = new FormData();
+                formData.append('id', deleteIdTarget);
+
+                const res = await fetch('/backend/admin/guru/destroy.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+
+                if (result.status) {
+                    closeDeleteModal();
+                    loadDataGuru();
+                } else {
+                    alert(result.message || 'Gagal menghapus data');
+                }
+            } catch (err) {
+                alert('Terjadi kesalahan saat menghapus data');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Ya, Hapus';
+            }
+        });
+
+        // Logout
+        async function handleLogout() {
+            try {
+                const res = await fetch('/backend/auth/logout.php', { method: 'POST' });
+                const data = await res.json();
+                if (data.status) window.location.href = '/';
+            } catch (err) { }
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', loadDataGuru);
+    </script>
+</body>
+
+</html>

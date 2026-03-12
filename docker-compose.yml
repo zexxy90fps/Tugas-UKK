@@ -7,7 +7,7 @@ services:
     ports:
       - "8090:80"
     volumes:
-      - ./frontend/dist:/var/www/frontend
+      - ./frontend:/var/www/frontend
       - ./backend:/var/www/backend
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
     depends_on:

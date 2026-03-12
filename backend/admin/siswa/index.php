@@ -12,6 +12,25 @@ $stmt = $pdo->prepare("
     ORDER BY nama ASC
 ");
 $stmt->execute();
-$siswa = $stmt->fetchAll();
+$siswa = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Ambil data orang tua
+if (!empty($siswa)) {
+    $ids = array_column($siswa, 'id');
+    $in = str_repeat('?,', count($ids) - 1) . '?';
+    
+    $stmtOt = $pdo->prepare("SELECT id, id_siswa, nama, hubungan, telp, pekerjaan, alamat FROM orang_tua WHERE deleted_at IS NULL AND id_siswa IN ($in)");
+    $stmtOt->execute($ids);
+    $allOrtu = $stmtOt->fetchAll(PDO::FETCH_ASSOC);
+    
+    $ortuBySiswa = [];
+    foreach ($allOrtu as $ot) {
+        $ortuBySiswa[$ot['id_siswa']][] = $ot;
+    }
+    
+    foreach ($siswa as &$s) {
+        $s['orang_tua'] = $ortuBySiswa[$s['id']] ?? [];
+    }
+}
 
 jsonResponse(true, 'Data siswa berhasil diambil', $siswa);

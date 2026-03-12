@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UKK Pelanggaran Siswa | Cetak Surat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print CSS Injector */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0cm 2cm;
+            }
+
+            /* Hide everything globally */
+            body * {
+                visibility: hidden;
+            }
+
+            /* Make the printable content and its children visible */
+            #print-area,
+            #print-area * {
+                visibility: visible;
+            }
+
+            /* Position the print container absolutely to fill the page, removing margins/padding from parents */
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-width: none;
+                background-color: white !important;
+                padding: 0 !important;
+            }
+
+            /* Optional: Remove the background borders from dynamic elements in print */
+            #preview-keterangan {
+                border: 1px solid black !important;
+                background: white !important;
+            }
+        }
+
+        /* Styles for Surat Pemanggilan Orang Tua */
+        #printable-content-panggilan {
+            font-family: "Times New Roman", serif;
+            font-size: 12pt;
+            line-height: 1.5;
+        }
+
+        #printable-content-panggilan table {
+            border-collapse: collapse;
+        }
+
+        #printable-content-panggilan p {
+            margin: 0;
+        }
+
+        #printable-content-panggilan .kop {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #printable-content-panggilan .kop img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: contain;
+        }
+
+        #printable-content-panggilan .header td {
+            vertical-align: top;
+        }
+
+        #printable-content-panggilan .header td:first-child {
+            width: 80px;
+        }
+
+        #printable-content-panggilan .identitas {
+            margin-left: 30px;
+        }
+
+        #printable-content-panggilan .identitas td {
+            padding: 2px 6px;
+        }
+
+        #printable-content-panggilan .identitas td:first-child {
+            width: 200px;
+        }
+
+        #printable-content-panggilan .pembuka {
+            margin-top: 20px;
+        }
+
+        #printable-content-panggilan .detail {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+
+        #printable-content-panggilan .detail td {
+            padding: 2px 6px;
+        }
+
+        #printable-content-panggilan .detail td:first-child {
+            width: 150px;
+        }
+
+        #printable-content-panggilan .keperluan {
+            margin-top: 10px;
+        }
+
+        #printable-content-panggilan .penutup {
+            margin-top: 20px;
+        }
+
+        #printable-content-panggilan .ttd {
+            width: 100%;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        #printable-content-panggilan .ttd td {
+            width: 50%;
+            vertical-align: top;
+        }
+
+        #printable-content-panggilan .spasi-ttd {
+            height: 70px;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F4F7FE] flex h-screen overflow-hidden text-gray-700">
+
+    <!-- Sidebar (Hidden on Print) -->
+    <aside
+        class="print-hidden w-64 bg-white flex flex-col justify-between shrink-0 shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-10 transition-all duration-300">
+        <div class="flex-1 overflow-y-auto">
+            <!-- Logo -->
+            <div class="h-20 flex items-center px-8 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-[#2B3674] flex items-center justify-center text-white font-bold text-sm shadow-md">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                            </path>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-[#2B3674] text-xl tracking-tight">Dashboard BK</span>
+                </div>
+            </div>
+
+            <div class="px-4 py-6">
+                <p class="px-4 text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Main Navigation</p>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="../dashboard.html"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-[#2B3674] font-medium transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            Dashboards
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./InputPelanggaran.html"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-500 hover:bg-gray-50 hover:text-[#2B3674] font-medium transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Input Pelanggaran
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./GenerateSura.html"
+                            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F4F7FE] text-[#4318FF] font-semibold transition-all">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                            </svg>
+                            Cetak Surat
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="px-6 py-6 border-t border-gray-100">
+            <button id="btnLogout" onclick="handleLogout()"
+                class="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 font-medium transition-all disabled:opacity-50">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content (Hidden on Print) -->
+    <main class="print-hidden flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Nav -->
+        <header
+            class="h-20 bg-[#F4F7FE] backdrop-blur-md flex items-center justify-between px-8 shrink-0 z-10 sticky top-0">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+                <a href="#" class="hover:text-[#4318FF] transition-colors font-medium">Pages</a>
+                <span>/</span>
+                <span class="text-[#2B3674] font-semibold">Cetak Surat</span>
+            </div>
+
+            <div class="flex items-center gap-4 bg-white rounded-full p-2 pr-2 shadow-sm">
+                <!-- Search Bar -->
+                <div class="relative hidden sm:block">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-4 w-4 text-[#2B3674]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <input type="text"
+                        class="block w-48 pl-10 pr-4 py-2 bg-[#F4F7FE] border-0 rounded-full text-sm text-[#2B3674] placeholder-[#2B3674] focus:ring-2 focus:ring-[#4318FF] focus:outline-none transition-all font-medium"
+                        placeholder="Search...">
+                </div>
+
+                <!-- Notifications -->
+                <button class="relative p-2 text-gray-400 hover:text-[#4318FF] transition-all">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                </button>
+
+                <!-- Profile -->
+                <div
+                    class="h-9 w-9 rounded-full bg-gradient-to-r from-[#868CFF] to-[#4318FF] flex items-center justify-center text-white font-bold cursor-pointer shadow-sm ml-1 text-sm">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-8">
+            <div class="max-w-7xl mx-auto space-y-6">
+
+                <!-- Page Title -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-[#2B3674] text-[34px] font-bold tracking-tight">Cetak Bukti Pelanggaran</h1>
+                        <p class="text-gray-400 text-sm mt-1 font-medium">Cetak surat peringatan, panggilan, atau
+                            skorsing</p>
+                    </div>
+
+                    <button onclick="window.print()"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#4318FF] text-white text-sm font-bold hover:bg-[#3311cc] transition-all shadow-[0_4px_12px_rgba(67,24,255,0.2)]">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                            </path>
+                        </svg>
+                        Cetak PDF
+                    </button>
+                </div>
+
+                <!-- Parameters Card -->
+                <div class="bg-white rounded-[20px] shadow-[0px_18px_40px_rgba(112,144,176,0.12)] p-6 z-20 relative">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="w-full">
+                            <label class="block text-sm font-bold text-[#2B3674] mb-2">Pilih Siswa</label>
+                            <select id="select-siswa" onchange="loadSuratPreview()"
+                                class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium">
+                                <option value="">Pilih Siswa...</option>
+                                <!-- Injected via JS -->
+                            </select>
+                        </div>
+
+                        <div class="w-full">
+                            <label class="block text-sm font-bold text-[#2B3674] mb-2">Jenis Surat</label>
+                            <select id="select-jenis" onchange="loadSuratPreview()"
+                                class="w-full px-4 py-3 rounded-xl bg-[#F4F7FE] border-none text-[#2B3674] focus:ring-2 focus:ring-[#4318FF] outline-none font-medium">
+                                <option value="PERJANJIAN">Surat Perjanjian</option>
+                                <option value="PANGGILAN">Surat Pemanggilan Orang Tua</option>
+                                <option value="SKORSING">Surat Skorsing</option>
+                                <option value="PINDAH">Surat Pindah / Pengembalian Siswa</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Preview Container -->
+                <div
+                    class="bg-white rounded-[20px] shadow-[0px_18px_40px_rgba(112,144,176,0.12)] border border-gray-100 p-8 min-h-[500px]">
+                    <div id="print-area" class="w-full text-black bg-white rounded-lg hidden">
+                        <!-- Template Umum (Peringatan / Skorsing / Pindah) -->
+                        <div id="printable-content-umum"
+                            class="w-full max-w-4xl mx-auto space-y-6 text-gray-900 hidden pb-12 pt-4 px-8">
+                            <div class="text-center pb-6 border-b-4 border-black mb-8">
+                                <h1 class="text-2xl font-bold uppercase tracking-wider mb-1">SMK Negeri 1 Denpasar</h1>
+                                <p class="text-sm">Jl. Cokroaminoto No.83, Ubung, Kec. Denpasar Utara, Kota Denpasar,
+                                    Bali</p>
+                                <p class="text-sm">Telp: (0361) 422401 | Email: info@smkn1denpasar.sch.id</p>
+                            </div>
+
+                            <div class="flex justify-between items-start text-sm mb-8">
+                                <div>
+                                    <p>Nomor : <span id="preview-nomor">.../SMKN1/...</span></p>
+                                    <p>Lampiran : -</p>
+                                    <p>Perihal : <strong id="preview-perihal">Surat Peringatan Khusus</strong></p>
+                                </div>
+                                <div class="text-right">
+                                    <p>Denpasar, <span id="preview-tanggal">12 Oktober 2026</span></p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 text-justify leading-relaxed">
+                                <p>Kepada Yth.<br>Orang Tua / Wali Murid dari:<br><strong><span
+                                            id="preview-nama-ortu">[Nama Orang Tua]</span></strong><br>di Tempat</p>
+
+                                <p>Dengan hormat,</p>
+                                <p>Sehubungan dengan pelanggaran tata tertib sekolah yang dilakukan oleh siswa di bawah
+                                    ini:</p>
+
+                                <table class="w-full ml-6 mb-4">
+                                    <tr>
+                                        <td class="w-40 py-1">Nama Siswa</td>
+                                        <td class="w-4">:</td>
+                                        <td class="font-bold"><span id="preview-nama-siswa">[Nama Siswa]</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1">NIS</td>
+                                        <td>:</td>
+                                        <td><span id="preview-nis">[NIS Siswa]</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1">Kelas/Jurusan</td>
+                                        <td>:</td>
+                                        <td><span id="preview-kelas">[Kelas Siswa]</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1">Total Poin Saat Ini</td>
+                                        <td>:</td>
+                                        <td class="font-bold text-red-600"><span id="preview-poin">[Poin]</span> Poin
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <p>Berdasarkan catatan dari Bimbingan Konseling dan Wali Kelas, siswa tersebut telah
+                                    melakukan serangkaian pelanggaran poin kumulatif dan telah mencapai <strong>Batas
+                                        Indikator Pelanggaran</strong>.</p>
+
+                                <div id="preview-keterangan"
+                                    class="bg-gray-50 border border-gray-300 p-4 italic rounded">
+                                    Oleh karena itu, kami memberikan sanksi tegas sebagai bentuk pembinaan.
+                                </div>
+
+                                <p>Demikian surat ini kami sampaikan agar menjadi perhatian penuh pihak orang tua/wali
+                                    demi
+                                    kebaikan dan masa depan siswa yang bersangkutan. Atas perhatian dan kerjasamanya,
+                                    kami
+                                    ucapkan terima kasih.</p>
+                            </div>
+
+                            <div class="mt-16 sm:mt-24 grid grid-cols-2 gap-8 text-center text-sm pt-12">
+                                <div>
+                                    <p class="mb-20">Mengetahui,<br>Kepala Sekolah</p>
+                                    <p class="font-bold underline">I Wayan Sudjana, M.Pd.</p>
+                                    <p>NIP. 19700101 199501 1 001</p>
+                                </div>
+                                <div>
+                                    <p class="mb-20">Denpasar, .......................<br>Orang Tua / Wali Siswa</p>
+                                    <p class="font-bold underline">.......................................</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Template Surat Pemanggilan Orang Tua -->
+                        <div id="printable-content-panggilan"
+                            class="w-full max-w-4xl mx-auto text-black hidden pb-12 pt-4 px-8">
+                            <div class="kop">
+                                <img src="/headerimage.jpg" alt="Kop Surat"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="text-center pb-6 border-b-4 border-black mb-8" style="display:none;">
+                                    <h1 class="text-2xl font-bold uppercase tracking-wider mb-1">SMK Negeri 1 Denpasar
+                                    </h1>
+                                    <p class="text-sm">Jl. Cokroaminoto No.83, Ubung, Kec. Denpasar Utara, Kota
+                                        Denpasar, Bali</p>
+                                    <p class="text-sm">Telp: (0361) 422401 | Email: info@smkn1denpasar.sch.id</p>
+                                </div>
+                            </div>
+
+                            <table class="header w-full mb-4">
+                                <tr>
+                                    <td>Nomor</td>
+                                    <td>: <span id="panggilan-nomor">.../SMKN1/...</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Lampiran</td>
+                                    <td>: -</td>
+                                </tr>
+                                <tr>
+                                    <td>Perihal</td>
+                                    <td>: <strong>Pemanggilan Orang Tua / Wali Murid</strong></td>
+                                </tr>
+                            </table>
+
+                            <div class="pembuka">
+                                <p>Kepada Yth.</p>
+                                <p>Bapak/Ibu Orang Tua / Wali Murid dari:</p>
+                                <table class="identitas my-2">
+                                    <tr>
+                                        <td>Nama</td>
+                                        <td>: <strong><span id="panggilan-nama-siswa">[Nama Siswa]</span></strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>NIS</td>
+                                        <td>: <span id="panggilan-nis">[NIS]</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Kelas/Jurusan</td>
+                                        <td>: <span id="panggilan-kelas">[Kelas]</span></td>
+                                    </tr>
+                                </table>
+                                <p>di Tempat</p>
+                            </div>
+
+                            <div class="keperluan">
+                                <p>Dengan hormat,</p>
+                                <p>Sehubungan dengan perlunya pembinaan siswa dan berdasarkan catatan pelanggaran yang
+                                    telah
+                                    mencapai <strong class="text-red-600"><span id="panggilan-poin">[Poin]</span>
+                                        Poin</strong>, bersama surat ini kami mengharap kehadiran Bapak/Ibu pada:</p>
+
+                                <table class="detail my-2">
+                                    <tr>
+                                        <td>Hari, Tanggal</td>
+                                        <td>: .......................................</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Waktu</td>
+                                        <td>: .......................................</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tempat</td>
+                                        <td>: Ruang BK SMK Negeri 1 Denpasar</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Keperluan</td>
+                                        <td>: Tindak lanjut pembinaan siswa</td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="penutup">
+                                <p>Mengingat pentingnya hal tersebut, kami sangat mengharapkan kehadiran Bapak/Ibu tepat
+                                    pada waktunya. Atas perhatian dan kerjasamanya, kami ucapkan terima kasih.</p>
+                            </div>
+
+                            <table class="ttd">
+                                <tr>
+                                    <td>
+                                        <p>Mengetahui,</p>
+                                        <p>Kepala SMK Negeri 1 Denpasar</p>
+                                        <div class="spasi-ttd"></div>
+                                        <p class="font-bold underline">I Wayan Sudjana, M.Pd.</p>
+                                        <p>NIP. 19700101 199501 1 001</p>
+                                    </td>
+                                    <td>
+                                        <p>Denpasar, <span id="panggilan-tanggal">12 Oktober 2026</span></p>
+                                        <p>Koordinator BK / Wali Kelas</p>
+                                        <div class="spasi-ttd"></div>
+                                        <p class="font-bold underline">.......................................</p>
+                                        <p>NIP. ....................................</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder before selection -->
+                    <div id="print-placeholder"
+                        class="h-full flex flex-col items-center justify-center text-center text-[#A3AED0]">
+                        <svg class="w-16 h-16 mb-4 text-[#A3AED0]" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
+                        </svg>
+                        <p class="text-lg font-bold">Pilih Data Surat</p>
+                        <p class="text-sm">Silakan pilih siswa dan jenis surat melalui form di atas untuk menampilkan
+                            pratinjau surat.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Form interactions
+        let siswaList = [];
+
+        async function fetchSiswa() {
+            try {
+                const res = await fetch('/backend/admin/siswa/index.php');
+                const json = await res.json();
+                if (json.status) {
+                    siswaList = json.data;
+                    const select = document.getElementById('select-siswa');
+
+                    // Sort by highest point first for priority printing
+                    siswaList.sort((a, b) => b.total_poin - a.total_poin);
+
+                    siswaList.forEach(s => {
+                        const option = document.createElement('option');
+                        option.value = s.id;
+                        option.textContent = `${s.nama} (${s.kelas}) - ${s.total_poin} Poin`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function loadSuratPreview() {
+            const idSiswa = document.getElementById('select-siswa').value;
+            const jenis = document.getElementById('select-jenis').value;
+            const area = document.getElementById('print-area');
+            const placeholder = document.getElementById('print-placeholder');
+            const tmplUmum = document.getElementById('printable-content-umum');
+            const tmplPanggilan = document.getElementById('printable-content-panggilan');
+
+            if (!idSiswa) {
+                area.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                return;
+            }
+
+            placeholder.classList.add('hidden');
+            area.classList.remove('hidden');
+
+            const s = siswaList.find(x => x.id == idSiswa);
+            if (!s) return;
+
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            const printedDate = new Date().toLocaleDateString('id-ID', dateOptions);
+
+            if (jenis === 'PANGGILAN') {
+                tmplUmum.classList.add('hidden');
+                tmplPanggilan.classList.remove('hidden');
+
+                document.getElementById('panggilan-nama-siswa').textContent = s.nama;
+                document.getElementById('panggilan-nis').textContent = s.nis;
+                document.getElementById('panggilan-kelas').textContent = `${s.kelas} / ${s.jurusan || '-'}`;
+                document.getElementById('panggilan-poin').textContent = s.total_poin;
+                document.getElementById('panggilan-tanggal').textContent = printedDate;
+            } else {
+                tmplPanggilan.classList.add('hidden');
+                tmplUmum.classList.remove('hidden');
+
+                // Inject basic data
+                document.getElementById('preview-nama-siswa').textContent = s.nama;
+                document.getElementById('preview-nis').textContent = s.nis;
+                document.getElementById('preview-kelas').textContent = `${s.kelas} / ${s.jurusan || '-'}`;
+                document.getElementById('preview-poin').textContent = s.total_poin;
+
+                // Simple Ortu Fallback
+                document.getElementById('preview-nama-ortu').textContent = 'Bapak/Ibu Orang Tua dari ' + s.nama;
+                document.getElementById('preview-tanggal').textContent = printedDate;
+
+                // Logic Content Based on Jenis
+                const perihalEl = document.getElementById('preview-perihal');
+                const ketEl = document.getElementById('preview-keterangan');
+
+                if (jenis === 'PERJANJIAN') {
+                    perihalEl.textContent = 'Surat Perjanjian Siswa';
+                    ketEl.textContent = 'Mengingat bahwa siswa telah melampaui 25 poin pelanggaran, maka kami mengeluarkan Surat Perjanjian ini. Siswa berjanji tidak akan mengulangi kesalahan serupa, dan apabila melanggar kembali, siap menerima sanksi yang lebih berat.';
+                } else if (jenis === 'SKORSING') {
+                    perihalEl.textContent = 'Pemberitahuan Skorsing Siswa';
+                    ketEl.textContent = 'Sesuai dengan pedoman tata tertib sekolah, siswa yang memperoleh 75 poin pelanggaran akan diberikan sanksi Skorsing / Dirumahkan selama periode yang ditentukan oleh Bidang Kesiswaan (minimal 3 hari kerja).';
+                } else if (jenis === 'PINDAH') {
+                    perihalEl.textContent = 'Surat Pengembalian Siswa (Pindah Sekolah)';
+                    ketEl.textContent = 'Berdasarkan rekapitulasi kedisiplinan yang telah mencapai atau melebihi 100 poin (Batas Maksimal Pelanggaran), maka pihak Sekolah dengan sangat menyesal memutuskan untuk mengembalikan siswa sepenuhnya ke pihak Orang Tua / Wali untuk dipindahkan ke instansi pendidikan lain yang sesuai.';
+                }
+            }
+        }
+
+        async function handleLogout() {
+            const btn = document.getElementById('btnLogout');
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/backend/auth/logout.php', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                const data = await res.json();
+
+                if (data.status) {
+                    window.location.href = '/';
+                } else {
+                    alert(data.message || 'Logout gagal');
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                alert('Tidak dapat terhubung ke server.');
+                btn.disabled = false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchSiswa);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Siswa | Poin Pelanggaran</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F4F7FE] min-h-screen text-gray-700">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-[#F4F7FE]/80 backdrop-blur-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
+
+            <!-- Logo + Brand -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#2B3674] flex items-center justify-center text-white font-bold text-sm shadow-md">
+                    <img class="h-6 w-auto brightness-0 invert" src="https://smkti-baliglobal.sch.id/gambar/icon.png" alt="Logo">
+                </div>
+                <span class="font-bold text-[#2B3674] text-xl tracking-tight hidden sm:block">SiswaPanel</span>
+            </a>
+
+            <!-- Right section: Notif + Avatar -->
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 lg:px-8 py-4 pb-12">
+
+        <!-- Page Header -->
+        <div class="mb-8 pl-1">
+            <div class="flex items-center gap-2 text-sm text-gray-500 mb-1">
+                <a href="#" class="hover:text-[#4318FF] transition-colors font-medium">Pages</a>
+                <span>/</span>
+                <span class="text-[#2B3674] font-semibold">Dashboard</span>
+            </div>
+            <h1 class="text-[34px] font-bold text-[#2B3674] tracking-tight">Selamat Datang 👋</h1>
+            <p class="text-sm text-[#A3AED0] mt-1 font-medium">Pantau riwayat poin pelanggaranmu di sini.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- ===== LEFT: Profile Card ===== -->
+            <div class="bg-white rounded-[20px] shadow-[0px_18px_40px_rgba(112,144,176,0.12)] overflow-hidden flex flex-col items-center pt-8 pb-6 px-6">
+                
+                <!-- Name + Role -->
+                <div class="text-center mt-4 mb-6 text-[#2B3674]">
+                    <h3 id="nama" class="text-xl font-bold leading-tight">Loading...</h3>
+                    <p id="kelas" class="text-sm text-[#A3AED0] font-medium mt-1">-</p>
+                    <span class="inline-block mt-3 px-3 py-1 text-[11px] font-bold rounded-lg bg-[#F4F7FE] text-[#4318FF] tracking-wide uppercase">
+                        Siswa
+                    </span>
+                </div>
+
+                <!-- Info Cards list -->
+                <div class="w-full flex flex-col gap-4 mt-2">
+                    
+                    <!-- Informasi Akun -->
+                    <div class="bg-white border border-[#E9EDF7] p-5 rounded-2xl shadow-[0_4px_16px_rgba(112,144,176,0.04)]">
+                        <p class="text-[11px] font-bold text-[#A3AED0] uppercase tracking-widest mb-3">Informasi Akun</p>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center text-[#2B3674]">
+                                <span class="text-[#A3AED0] font-medium">NISN</span>
+                                <span id="nisn" class="font-bold">-</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-2 text-[#2B3674]">
+                                <span class="text-[#A3AED0] font-medium shrink-0">Email</span>
+                                <span id="email" class="font-bold truncate max-w-[150px] text-right">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informasi Kontak -->
+                    <div class="bg-white border border-[#E9EDF7] p-5 rounded-2xl shadow-[0_4px_16px_rgba(112,144,176,0.04)]">
+                        <p class="text-[11px] font-bold text-[#A3AED0] uppercase tracking-widest mb-3">Informasi Kontak</p>
+                        <div class="space-y-3 text-sm text-[#2B3674]">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[#A3AED0] font-medium">Telepon</span>
+                                <span id="telepon" class="font-bold">-</span>
+                            </div>
+                            <div>
+                                <span class="text-[#A3AED0] font-medium block">Alamat</span>
+                                <p id="alamat" class="mt-1 font-bold leading-snug">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer / Logout -->
+                <div class="w-full mt-6">
+                    <button id="btnLogout" onclick="handleLogout()"
+                        class="w-full py-3 text-sm font-bold text-[#EE5D50] rounded-xl bg-[#FEF4F4] hover:bg-red-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== RIGHT: Main Panel ===== -->
+            <div class="lg:col-span-2 flex flex-col gap-6">
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 lg:gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-[20px] shadow-[0px_18px_40px_rgba(112,144,176,0.12)] p-5 lg:p-6 flex flex-row items-center gap-4">
+                        <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-[#F4F7FE] text-[#4318FF] flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 lg:w-7 lg:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs lg:text-sm font-medium text-[#A3AED0]">Total Poin</p>
+                            <h3 id="stat-poin" class="text-xl lg:text-2xl font-bold text-[#2B3674]">0</h3>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-[20px] shadow-[0px_18px_40px_rgba(112,144,176,0.12)] p-5 lg:p-6 flex flex-row items-center gap-4">
+                        <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-[#F4F7FE] text-[#4318FF] flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 lg:w-7 lg:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs lg:text-sm font-medium text-[#A3AED0]">Pelanggaran</p>
+                            <h3 id="stat-pelanggaran" class="text-xl lg:text-2xl font-bold text-[#2B3674]">0</h3>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-[20px] shadow-[0px_18px_40px_rgba(112,144,176,0.12)] p-5 lg:p-6 flex flex-row items-center gap-4 col-span-2 sm:col-span-1">
+                        <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-[#F4F7FE] text-[#4318FF] flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 lg:w-7 lg:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs lg:text-sm font-medium text-[#A3AED0]">Status</p>
+                            <h3 id="stat-status" class="text-lg lg:text-xl font-bold text-[#05CD99]">Baik</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Riwayat Pelanggaran -->
+                <div class="bg-white rounded-[20px] shadow-[0px_18px_40px_rgba(112,144,176,0.12)] overflow-hidden flex-1 flex flex-col">
+                    <div class="px-6 py-6 border-b border-gray-100 flex items-center justify-between bg-white">
+                        <h2 class="text-xl font-bold text-[#2B3674]">Riwayat Pelanggaran</h2>
+                        <span class="text-xs font-semibold text-[#4318FF] bg-[#F4F7FE] px-3 py-1.5 rounded-lg uppercase tracking-wider">Terbaru</span>
+                    </div>
+
+                    <div class="overflow-x-auto p-4 flex-1">
+                        <table class="w-full text-sm text-left">
+                            <thead class="text-[#A3AED0] font-medium text-[13px] tracking-wide">
+                                <tr class="border-b border-[#F4F7FE]">
+                                    <th class="px-4 py-3 pb-4">NO</th>
+                                    <th class="px-4 py-3 pb-4">JENIS PELANGGARAN</th>
+                                    <th class="px-4 py-3 pb-4">POIN</th>
+                                    <th class="px-4 py-3 pb-4">TANGGAL</th>
+                                    <th class="px-4 py-3 pb-4">KETERANGAN</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-pelanggaran" class="text-[#2B3674] font-bold">
+                                <!-- Empty State -->
+                                <tr>
+                                    <td colspan="5" class="px-4 py-16 text-center text-[#A3AED0]">
+                                        <div class="flex flex-col items-center gap-2">
+                                            <svg class="w-12 h-12 mb-2 text-[#E9EDF7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                            </svg>
+                                            <p class="font-medium">Memuat data histori...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ─── Utility: Format Tanggal ─────────────────────────────────────────
+        function formatTanggal(dateString) {
+            if(!dateString) return '-';
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        // ─── Fetch Riwayat Pelanggaran ───────────────────────────────────────
+        async function loadRiwayatPelanggaran() {
+            try {
+                const res = await fetch('/backend/siswa/riwayat.php', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                const response = await res.json();
+                const tbody = document.getElementById('tabel-pelanggaran');
+
+                if (response.status && response.data && response.data.length > 0) {
+                    tbody.innerHTML = ''; // Kosongkan empty state
+                    let html = '';
+
+                    response.data.forEach((p, index) => {
+                        html += `
+                            <tr class="hover:bg-[#F4F7FE] transition-colors border-b border-gray-50/50">
+                                <td class="px-4 py-4 font-bold text-[#A3AED0]">
+                                    ${index + 1}
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="font-bold text-[#2B3674]">${p.nama_pelanggaran}</div>
+                                    <div class="text-xs text-[#A3AED0] mt-0.5">Kode: ${p.kode_pelanggaran}</div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-[#FEF4F4] text-[#EE5D50]">
+                                        +${p.poin}
+                                    </span>
+                                </td>
+                                <td class="px-4 py-4 text-sm font-medium text-[#A3AED0] whitespace-nowrap">
+                                    ${formatTanggal(p.created_at)}
+                                </td>
+                                <td class="px-4 py-4 text-sm text-[#2B3674] font-medium max-w-xs truncate">
+                                    ${p.keterangan || '-'}
+                                </td>
+                            </tr>
+                        `;
+                    });
+
+                    tbody.innerHTML = html;
+                } else {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="px-4 py-16 text-center text-[#A3AED0]">
+                                <div class="flex flex-col items-center gap-2">
+                                    <svg class="w-12 h-12 mb-2 text-[#E9EDF7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <p class="font-medium">Bersih! Tidak ada riwayat pelanggaran tercatat.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }
+            } catch (err) {
+                console.error('Gagal mengambil riwayat pelanggaran', err);
+            }
+        }
+
+        // ─── Fetch Profil Siswa ──────────────────────────────────────────────
+        async function loadProfileSiswa() {
+            try {
+                const res = await fetch('/backend/siswa/siswaMe.php', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                const response = await res.json();
+
+                if (response.status && response.data) {
+                    const data = response.data;
+
+                    // Update Text DOM
+                    document.getElementById('nama').textContent = data.nama || '-';
+                    document.getElementById('kelas').textContent = data.kelas || '-';
+                    document.getElementById('nisn').textContent = data.nisn || '-';
+                    document.getElementById('email').textContent = data.email || '-';
+                    document.getElementById('telepon').textContent = data.telepon || '-';
+                    document.getElementById('alamat').textContent = data.alamat || '-';
+
+                    // Update Avatar Initial
+                    const initial = data.nama ? data.nama.substring(0, 2).toUpperCase() : '--';
+                    document.getElementById('avatar-initial').textContent = initial;
+                    document.getElementById('nav-avatar').textContent = initial;
+
+                    // Update Statistik
+                    document.getElementById('stat-poin').textContent = data.total_poin;
+                    document.getElementById('stat-pelanggaran').textContent = data.total_pelanggaran;
+
+                    // Status Logika
+                    const statusEl = document.getElementById('stat-status');
+                    const poin = data.total_poin;
+
+                    if (poin >= 75 && poin <= 100) {
+                        statusEl.textContent = 'Buruk';
+                        statusEl.className = 'text-lg font-bold text-[#EE5D50]';
+
+                    } else if (poin >= 50) {
+                        statusEl.textContent = 'Peringatan';
+                        statusEl.className = 'text-lg font-bold text-orange-500';
+
+                    } else if (poin >= 25) {
+                        statusEl.textContent = 'Cukup';
+                        statusEl.className = 'text-lg font-bold text-yellow-500';
+
+                    } else {
+                        statusEl.textContent = 'Baik';
+                        statusEl.className = 'text-lg font-bold text-[#05CD99]';
+                    }
+                } else {
+                    // Jika unauthenticated/error
+                    if (response.message === 'Belum login atau sesi telah berakhir' || response.status === false) {
+                        window.location.href = '/';
+                    }
+                }
+            } catch (err) {
+                console.error('Gagal mengambil data profil', err);
+            }
+        }
+
+        // ─── Logout logic ────────────────────────────────────────────────────
+        async function handleLogout() {
+            const btn = document.getElementById('btnLogout');
+            btn.disabled = true;
+            btn.innerHTML = 'Logging out...';
+
+            try {
+                const res = await fetch('/backend/auth/logout.php', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                const data = await res.json();
+
+                if (data.status) {
+                    window.location.href = '/';
+                } else {
+                    alert(data.message || 'Logout gagal');
+                    btn.disabled = false;
+                    btn.innerHTML = `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg> Logout`;
+                }
+            } catch (err) {
+                alert('Tidak dapat terhubung ke server.');
+                btn.disabled = false;
+                btn.innerHTML = `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg> Logout`;
+            }
+        }
+
+        // Init page
+        document.addEventListener("DOMContentLoaded", () => {
+            loadProfileSiswa();
+            loadRiwayatPelanggaran();
+        });
+    </script>
+</body>
+
+</html>

@@ -35,8 +35,10 @@ if (!empty($data['nis'])) {
 }
 
 // Build query — password opsional
-$fields = "nama=:nama, nis=:nis, kelas=:kelas, jurusan=:jurusan, jenis_kelamin=:jenis_kelamin,
-           alamat=:alamat, no_telp=:no_telp, email=:email, updated_at=NOW()";
+$fieldsArr = [
+    "nama=:nama", "nis=:nis", "kelas=:kelas", "jurusan=:jurusan", 
+    "jenis_kelamin=:jenis_kelamin", "alamat=:alamat", "no_telp=:no_telp", "email=:email", "updated_at=NOW()"
+];
 $params = [
     'nama'          => trim($data['nama']),
     'nis'           => (int)$data['nis'],
@@ -50,7 +52,7 @@ $params = [
 ];
 
 if (!empty($data['password'])) {
-    $fields .= ', password=:password';
+    $fieldsArr[] = 'password=:password';
     $params['password'] = password_hash($data['password'], PASSWORD_BCRYPT);
 }
 
@@ -61,11 +63,71 @@ if (!empty($data['username'])) {
     if ($chkU->fetch()) {
         jsonError(409, 'Username sudah digunakan');
     }
-    $fields .= ', username=:username';
+    $fieldsArr[] = 'username=:username';
     $params['username'] = trim($data['username']);
 }
 
-$stmt = $pdo->prepare("UPDATE siswa SET $fields WHERE id = :id");
+$fieldsStr = implode(', ', $fieldsArr);
+$stmt = $pdo->prepare("UPDATE siswa SET $fieldsStr WHERE id = :id");
 $stmt->execute($params);
+
+// Helper function untuk update atau insert orang tua
+function saveOrtu($pdo, $id_siswa, $nama, $hubungan, $telp, $pekerjaan, $alamat) {
+    if (empty($nama)) return;
+
+    $chkOt = $pdo->prepare("SELECT id FROM orang_tua WHERE id_siswa = :id_siswa AND hubungan = :hubungan AND deleted_at IS NULL LIMIT 1");
+    $chkOt->execute(['id_siswa' => $id_siswa, 'hubungan' => $hubungan]);
+    $ot = $chkOt->fetch();
+    
+    if ($ot) {
+        $stmtOt = $pdo->prepare("
+            UPDATE orang_tua 
+            SET nama = :nama, telp = :telp, pekerjaan = :pekerjaan, alamat = :alamat, updated_at = NOW()
+            WHERE id = :id
+        ");
+        $stmtOt->execute([
+            'nama'      => trim($nama),
+            'telp'      => trim($telp),
+            'pekerjaan' => trim($pekerjaan),
+            'alamat'    => trim($alamat),
+            'id'        => $ot['id']
+        ]);
+    } else {
+        $stmtOt = $pdo->prepare("
+            INSERT INTO orang_tua (id_siswa, nama, hubungan, telp, pekerjaan, alamat)
+            VALUES (:id_siswa, :nama, :hubungan, :telp, :pekerjaan, :alamat)
+        ");
+        $stmtOt->execute([
+            'id_siswa'  => $id_siswa,
+            'nama'      => trim($nama),
+            'hubungan'  => $hubungan,
+            'telp'      => trim($telp),
+            'pekerjaan' => trim($pekerjaan),
+            'alamat'    => trim($alamat)
+        ]);
+    }
+}
+
+// Simpan data Ayah
+saveOrtu(
+    $pdo, 
+    $id, 
+    $_POST['ayah_nama'] ?? '', 
+    'Ayah',
+    $_POST['ayah_telp'] ?? '', 
+    $_POST['ayah_pekerjaan'] ?? '', 
+    $_POST['ayah_alamat'] ?? ''
+);
+
+// Simpan data Ibu
+saveOrtu(
+    $pdo, 
+    $id, 
+    $_POST['ibu_nama'] ?? '', 
+    'Ibu',
+    $_POST['ibu_telp'] ?? '', 
+    $_POST['ibu_pekerjaan'] ?? '', 
+    $_POST['ibu_alamat'] ?? ''
+);
 
 jsonResponse(true, 'Data siswa berhasil diperbarui');

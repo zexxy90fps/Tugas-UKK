@@ -46,4 +46,35 @@ $stmt->execute([
 ]);
 
 $newId = $pdo->lastInsertId();
+
+// Simpan data orang tua (Ayah)
+if (!empty($_POST['ayah_nama'])) {
+    $stmtAyah = $pdo->prepare("
+        INSERT INTO orang_tua (id_siswa, nama, hubungan, telp, pekerjaan, alamat)
+        VALUES (:id_siswa, :nama, 'Ayah', :telp, :pekerjaan, :alamat)
+    ");
+    $stmtAyah->execute([
+        'id_siswa'  => $newId,
+        'nama'      => trim($_POST['ayah_nama']),
+        'telp'      => trim($_POST['ayah_telp'] ?? ''),
+        'pekerjaan' => trim($_POST['ayah_pekerjaan'] ?? ''),
+        'alamat'    => trim($_POST['ayah_alamat'] ?? '')
+    ]);
+}
+
+// Simpan data orang tua (Ibu)
+if (!empty($_POST['ibu_nama'])) {
+    $stmtIbu = $pdo->prepare("
+        INSERT INTO orang_tua (id_siswa, nama, hubungan, telp, pekerjaan, alamat)
+        VALUES (:id_siswa, :nama, 'Ibu', :telp, :pekerjaan, :alamat)
+    ");
+    $stmtIbu->execute([
+        'id_siswa'  => $newId,
+        'nama'      => trim($_POST['ibu_nama']),
+        'telp'      => trim($_POST['ibu_telp'] ?? ''),
+        'pekerjaan' => trim($_POST['ibu_pekerjaan'] ?? ''),
+        'alamat'    => trim($_POST['ibu_alamat'] ?? '')
+    ]);
+}
+
 jsonResponse(true, 'Siswa berhasil ditambahkan', ['id' => $newId], 201);
